@@ -49,7 +49,23 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
+
+# Local analytical data
+data/raw/
+data/processed/
+*.duckdb
+*.duckdb.wal
+
+# Quarto-generated files
+/.quarto/
+/_freeze/
+/_site/
+notebooks/*_files/
+notebooks/*.html
+_output/
+
+**/*.quarto_ipynb

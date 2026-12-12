@@ -1,0 +1,32 @@
+---
+title: "Project and Environment Setup"
+format: html
+---
+
+### Purpose
+
+This document ensures that the R development environment and Quarto workflow are functioning correctly.
+
+### Basic Test Shooting Calculation
+
+```{r}
+makes <- 18
+attempts <- 50
+
+shooting_pct <- makes / attempts
+
+shooting_pct
+```
+The shooting percentage calculation returns 36%.
+
+### Working Directory
+
+```{r}
+getwd()
+```
+
+### Environment Information
+
+```{r}
+sessionInfo()
+```
