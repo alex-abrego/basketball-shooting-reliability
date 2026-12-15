@@ -1,0 +1,275 @@
+---
+title: "Literature Review"
+subtitle: "Beyond the Percentage: A Statistical Analysis of Three-Point Shooting Reliability"
+author: "Alexander Abrego"
+date: "2026-12-14"
+bibliography: ../references.bib
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+## Background and Motivation
+
+Three-point shooting percentage (3P%) is one of the most commonly used statistics to evaluate a player's shooting ability. It is easy to calculate, understand, and compare across players. However, the statistic on its own provides little information about how much confidence we should have in a player's observed performance. A player who shoots 40% on 100 attempts is not necessarily a better shooter than a player who shoots 37% on 500 attempts, despite what their respective percentages suggest.
+
+This creates an interesting statistical problem within basketball analytics. To what extent does a player's observed shooting percentage reflect their underlying shooting ability, and to what extent is it a product of random variation?
+
+This question has practical implications for player evaluation, roster construction, scouting, and player development. When a player experiences a significant improvement or decline in their shooting percentage, it can be difficult to determine whether their ability has actually changed or whether they are simply experiencing a stretch of unusually good or poor shooting. Making this distinction is particularly difficult when evaluating players with limited playing time or shooting opportunities.
+
+Previous research has approached this problem through several statistical methods, including reliability analysis, regression to the mean, Bayesian estimation, and predictive modeling. While these approaches share the general objective of improving player evaluation, they often differ in what they consider reliable shooting performance and how they attempt to measure it.
+
+This literature review examines those differences, identifies the strengths and limitations of existing research, and establishes the statistical foundation for the present study.
+
+## Statistical Reliability of Three-Point Shooting
+
+### Shooting Ability and Sampling Variability
+
+One of the fundamental challenges in evaluating three-point shooting is that a player's underlying probability of making a shot is not directly observable. Instead, we observe a series of makes and misses and use those outcomes to estimate their ability.
+
+Under a simplified binomial model, the variance of an observed shooting percentage is given by
+
+$$
+\operatorname{Var}(\hat{p}) = \frac{p(1-p)}{n},
+$$
+
+where $p$ represents the underlying probability of making a three-point attempt and $n$ represents the number of attempts.
+
+This relationship illustrates why shooting percentages based on smaller samples are generally less informative. As the number of attempts increases, the variance of the observed percentage decreases. However, the extent to which this theoretical relationship translates to actual basketball performance depends on the assumptions of the model.
+
+@franks2016 examined this broader issue by developing a framework for evaluating the statistical properties of existing sports metrics. Rather than focusing exclusively on the creation of new metrics, the authors evaluated whether commonly used statistics were effective at differentiating players, remained stable over time, and provided information that was not already captured by other statistics.
+
+Among the NBA metrics evaluated, three-point shooting percentage performed particularly poorly in terms of stability and discrimination. The authors estimated that more than half of the observed variation in shooting percentage between players who attempted at least 10 three-pointers in a season could be attributed to chance.
+
+These findings are consistent with the statistical properties of proportions estimated from relatively small samples. However, they also highlight that the reliability of a statistic depends on more than sample size alone. A metric's ability to differentiate between players is also influenced by the extent to which players actually differ in the underlying ability being measured.
+
+If two players have relatively similar shooting abilities, a large number of attempts may be necessary to confidently distinguish between them. Conversely, substantially larger differences in ability may be detectable with fewer attempts.
+
+This distinction is important because a shooting percentage can become more precise as attempts increase without necessarily becoming an effective measure for distinguishing between players.
+
+### Shooting Percentage Stabilization
+
+A common approach to studying shooting reliability is to estimate the number of attempts required for shooting percentage to stabilize. The general idea is to identify a sample size at which observed performance begins to provide a meaningful indication of player ability.
+
+One of the earlier applications of this approach to basketball was conducted by @blackport2014, who adapted statistical reliability methods previously used in baseball analytics. Using seven seasons of NBA shooting data and the Kuder–Richardson Formula 21, Blackport estimated that approximately 750 three-point attempts were required for shooting percentage to reach a specified reliability threshold.
+
+This finding suggested that even a full season of shooting may not provide sufficient evidence to confidently evaluate changes in a player's shooting ability. Blackport also acknowledged that changes in offensive role and shooting conditions complicate the interpretation of a player's historical shooting percentage.
+
+More recent research has arrived at different estimates. The @medvedovsky2026 approached stabilization from a predictive perspective, estimating how much league-average performance should be combined with a player's observed shooting percentage to best predict their performance over the remainder of the season. Its updated analysis identified a padding value of 263 three-point attempts.
+
+@courtlens2026 approached the problem using repeated random game splits and the Spearman–Brown correction to estimate reliability across different sample sizes. Despite using a more recent dataset, the study found that none of its observed three-point attempt groups reached its reliability threshold of 0.50. The highest-volume group, averaging approximately 480 attempts, produced an estimated reliability of 0.486.
+
+Although these findings appear somewhat inconsistent, they are not necessarily contradictory. Each study differs in its definition of reliability, sample population, statistical methodology, and intended application.
+
+Blackport's analysis primarily evaluated the internal consistency of observed shooting performance, while DARKO sought to optimize future predictions. CourtLens evaluated agreement between separate samples of games and incorporated uncertainty around its reliability estimates.
+
+Therefore, the reported sample-size thresholds should not be interpreted as interchangeable estimates of the same statistical quantity.
+
+This raises a central question for the present study: whether it is appropriate to describe shooting percentage as becoming reliable after a single number of attempts, or whether different definitions of reliability require different sample-size benchmarks.
+
+### Precision, Repeatability, and Predictability
+
+The existing literature suggests that there are at least three distinct ways to evaluate the reliability of a player's shooting percentage:
+
+- **Precision:** How much uncertainty surrounds the estimate of a player's underlying shooting probability?
+- **Repeatability:** How consistently does a player's observed shooting performance persist across separate samples?
+- **Predictability:** How accurately can a player's historical shooting performance be used to predict future outcomes?
+
+While these concepts are related, they address different statistical questions.
+
+For example, a player may accumulate enough attempts to produce a relatively narrow confidence interval around their shooting percentage during a particular season. However, if their offensive role changes significantly the following season, that estimate may not be particularly effective at predicting their future shooting performance.
+
+Similarly, a statistic may exhibit relatively strong population-level repeatability while still producing substantial uncertainty for individual players.
+
+Separating these three concepts provides a more comprehensive framework for evaluating shooting reliability than focusing exclusively on a single stabilization threshold. It also allows the findings of previous studies to be compared more appropriately according to their intended objectives.
+
+## Regression to the Mean and the Evaluation of Shooting Performance
+
+Another recurring theme in the literature is regression to the mean. Players who experience unusually good or poor shooting stretches often produce less extreme results in subsequent samples.
+
+This is especially relevant in basketball, where changes in shooting percentage are frequently interpreted as evidence of improvement or decline. While players can certainly develop or lose shooting ability over time, some of the observed changes between seasons can be explained by sampling variability alone.
+
+Research in collegiate basketball provides additional evidence of this phenomenon. @pomeroy2006 examined the year-to-year shooting performance of 100 returning high-volume college three-point shooters and found a correlation of approximately 0.37 between their shooting percentages across consecutive seasons.
+
+@cannon2012, writing for KenPom, conducted a similar analysis using 335 college basketball players who attempted more than 100 three-pointers in two consecutive seasons. The year-to-year correlation for three-point shooting percentage was approximately 0.29, compared with 0.73 for three-point attempt rate.
+
+These findings suggest that a player's willingness or opportunity to attempt three-pointers may be considerably more consistent than their ability to convert those attempts, at least as measured by observed shooting percentage.
+
+The difference between shooting volume and accuracy has important implications for player evaluation. Shooting volume influences the precision of a player's estimated percentage, but it may also provide additional information about their offensive role, confidence, and the extent to which their coaching staff trusts them as a shooter.
+
+However, the relationship between shooting volume and ability also introduces potential selection bias. Players who perform poorly may receive fewer shooting opportunities in future seasons, while players who perform well may be encouraged to shoot more frequently. As Cannon acknowledged, requiring players to meet a minimum attempt threshold in consecutive seasons excludes individuals whose roles or playing opportunities changed. Consequently, reliability estimates obtained from established high-volume shooters may not generalize to the entire population of basketball players.
+
+These findings support the need to examine both shooting percentage and attempt volume when evaluating shooting performance. They also motivate comparing reliability across different player populations rather than assuming that all players follow the same stabilization pattern.
+
+## Bayesian Estimation of Shooting Ability
+
+### Limitations of Raw Shooting Percentage
+
+Although observed shooting percentage is a natural estimator of shooting ability, it does not incorporate information beyond the individual player's observed makes and attempts.
+
+Under the assumption that shooting outcomes are independent and follow a constant probability of success, the observed proportion is the maximum likelihood estimator of the underlying shooting probability:
+
+$$
+\hat{p}_{\text{MLE}} = \frac{x}{n},
+$$
+
+where $x$ represents the number of made three-pointers and $n$ represents the number of attempts.
+
+While this estimator is unbiased under the assumed model, it can exhibit substantial variance when the number of attempts is small. This creates a potential trade-off between the bias and variance of alternative estimators.
+
+Rather than relying entirely on a player's individual shooting results, Bayesian methods allow information from a broader population to be incorporated into the estimation process.
+
+This is particularly useful when evaluating basketball players because the amount of available shooting data varies considerably across individuals.
+
+### Shrinkage and Empirical Bayes
+
+The use of Bayesian estimation in sports analytics has a substantial foundation in baseball research, where batting averages present a similar statistical problem. Both batting average and shooting percentage are calculated as the number of successful outcomes divided by the number of attempts.
+
+@brown2008 compared several statistical estimation methods for predicting future batting averages using performance from an earlier portion of a baseball season. The study found that directly using a player's observed batting average to predict their future performance generally performed poorly relative to methods incorporating information from other players.
+
+The application of empirical Bayes to sports statistics was further popularized through @robinson2017 work, which demonstrated how Bayesian methods could be used to estimate player abilities while accounting for differences in sample size.
+
+These principles translate naturally to basketball. @hadley2018 applied empirical Bayes methods to historical NBA three-point shooting data in an effort to produce more meaningful player rankings. The analysis demonstrated how players with high shooting percentages over relatively small samples could receive more conservative estimates when information from the broader shooting population was incorporated.
+
+@franks2016 applied a related hierarchical modeling approach, shrinking individual season shooting percentages toward a player's career shooting average. Their adjusted estimates demonstrated improvements in both stability and discrimination relative to raw shooting percentage.
+
+Although both approaches use shrinkage, they incorporate different assumptions about the information most relevant to estimating player ability.
+
+Shrinking toward a population average allows information to be shared across players and is particularly useful when individual shooting histories are limited. Shrinking toward a player's historical performance incorporates more individualized information but may be less appropriate when a player's ability or role has changed significantly.
+
+These differences illustrate that the effectiveness of Bayesian estimation depends not only on the amount of shrinkage applied, but also on the population or historical information toward which an estimate is being shrunk.
+
+### Relationship Between Bayesian Estimation and Stabilization
+
+The relationship between Bayesian estimation and shooting stabilization can be illustrated through the Beta-Binomial model.
+
+Given a Beta prior distribution,
+
+$$
+p \sim \operatorname{Beta}(\alpha,\beta),
+$$
+
+and observed shooting results modeled as
+
+$$
+X \mid p \sim \operatorname{Binomial}(n,p),
+$$
+
+the resulting posterior mean is
+
+$$
+\hat{p}_{\text{Bayes}} =
+\frac{x+\alpha}{n+\alpha+\beta}.
+$$
+
+This estimator can also be expressed as a weighted average of a player's observed shooting percentage and the prior mean:
+
+$$
+\hat{p}_{\text{Bayes}} =
+\frac{n}{n+\alpha+\beta}\hat{p}_{\text{MLE}}
++
+\frac{\alpha+\beta}{n+\alpha+\beta}\mu_0,
+$$
+
+where
+
+$$
+\mu_0 = \frac{\alpha}{\alpha+\beta}.
+$$
+
+The amount of information contributed by a player's individual shooting results therefore increases as the number of attempts increases.
+
+This provides a connection to the padding approach used by @medvedovsky2026, in which a fixed number of hypothetical league-average attempts is combined with a player's observed shooting performance.
+
+Rather than treating shooting percentage as unreliable before a particular threshold and reliable afterward, both approaches allow confidence in observed performance to increase gradually as more information becomes available.
+
+When the Beta prior is estimated from historical player data, the resulting approach is referred to as empirical Bayes. This allows the broader distribution of player abilities to inform both the prior mean and the strength of shrinkage.
+
+However, a prior that accurately represents historical shooting ability does not necessarily produce the most accurate future predictions. Its effectiveness must still be evaluated against subsequent observations.
+
+## Predictive Validity of Shooting Estimates
+
+An important distinction in the literature is the difference between improving an estimate of historical shooting ability and improving predictions of future shooting performance.
+
+An estimator may produce more stable or less extreme estimates without necessarily being more effective at predicting future outcomes. Excessive shrinkage, for example, may reduce sampling variability while also failing to recognize meaningful differences between players or genuine changes in ability.
+
+For this reason, predictive validation provides an important complement to theoretical and empirical reliability analysis.
+
+@brown2008 baseball research established a useful framework for evaluating this problem by estimating player ability using earlier observations and comparing those estimates with performance over the remainder of the season.
+
+@medvedovsky2026 applied a similar general principle to basketball by selecting a padding value based on its ability to predict subsequent shooting performance.
+
+@courtlens2026 extended this approach through an empirical Bayes analysis in which prior distributions were estimated using earlier seasons. When predicting next-season three-point shooting percentage, its reported attempt-weighted root mean squared error decreased from 6.2 percentage points using raw shooting percentage to 4.3 percentage points using shrinkage estimates.
+
+The study also found that shrinkage was more beneficial among players with smaller initial shooting samples, which is consistent with the statistical motivation behind Bayesian estimation.
+
+These findings provide evidence that accounting for sampling variability can improve shooting forecasts. However, they do not establish that one particular shrinkage method is optimal across all populations, sample sizes, or forecasting horizons.
+
+The distinction between within-season and next-season prediction is particularly important. Within-season prediction may involve relatively similar playing conditions, whereas next-season prediction introduces additional uncertainty associated with player development, injuries, roster changes, and changes in offensive roles.
+
+There are also differences in how predictive performance can be evaluated. Attempt-weighted error places greater emphasis on players who accumulate more future shooting attempts, while player-weighted error treats individual player evaluations more equally. Both approaches are reasonable, but they reflect different analytical objectives.
+
+A comprehensive evaluation should therefore compare shrinkage estimators against multiple baseline models, examine performance across different shooting volumes and prediction horizons, and ensure that all information used to construct a prediction was available at the time of that prediction.
+
+## Shooting Ability Versus Shooting Context
+
+A limitation shared by many box-score-based shooting analyses is the assumption that observed attempts provide comparable information about a player's underlying ability.
+
+In practice, three-point attempts differ considerably in their difficulty. A wide-open catch-and-shoot attempt from the corner is not equivalent to a contested pull-up attempt from well beyond the three-point line.
+
+Consequently, differences in observed shooting percentage may reflect differences in shooting ability, shot selection, offensive role, defensive pressure, or some combination of these factors.
+
+@dalygrafstein2019 addressed part of this limitation by developing a shooting estimator that incorporated information about the trajectory of the basketball after release. Rather than evaluating shots exclusively according to their binary outcomes, the authors incorporated measures such as entry angle, shot depth, and lateral accuracy to estimate shooting performance more precisely.
+
+Their research demonstrated that information beyond makes and misses could improve the evaluation and prediction of shooting performance.
+
+More recent public research has approached the problem by estimating expected field-goal percentages from shot location and contextual information. @mcreynolds2026, for example, combined expected shooting models with empirical Bayes shrinkage to distinguish shot quality from a player's ability to convert shots relative to expectations.
+
+The study reported improved predictive performance after applying shrinkage, suggesting that sampling variability remains relevant even after accounting for observable differences in shot difficulty.
+
+Together, these studies demonstrate that there are multiple potential sources of variation in shooting percentage. Some variation is attributable to random outcomes, some may reflect persistent differences in player ability, and some may result from differences in the types of shooting opportunities players receive.
+
+This distinction establishes an important limitation for the present study. Because the primary data consists of player-game box scores, the analysis cannot fully isolate shooting ability from shooting context.
+
+The underlying shooting probability estimated in this study should therefore be interpreted as a player's expected conversion probability under their observed mix of shooting opportunities, rather than a context-independent measure of shooting talent.
+
+While this limits the scope of the conclusions, it also allows the study to focus more directly on the statistical information contained within conventional shooting statistics and evaluate how much those statistics can tell us without requiring more specialized tracking data.
+
+## Applications to Collegiate Basketball
+
+Although much of the existing statistical research on shooting reliability has focused on the NBA, many of the same questions are relevant to collegiate basketball.
+
+College players generally have fewer games within a season and may accumulate relatively limited shooting samples throughout their collegiate careers. This can make it particularly difficult to evaluate shooting ability when scouting prospects or identifying potential transfer targets.
+
+As discussed previously, research by @pomeroy2006 and @cannon2012 demonstrated relatively weak year-to-year persistence in collegiate three-point shooting percentage. Pomeroy also examined whether free-throw shooting could provide additional information about a player's likelihood of improving or declining as a three-point shooter.
+
+Related research by @cheng2020 investigated the relationship between collegiate shooting performance and eventual NBA three-point shooting success. The analysis identified college free-throw percentage as an informative predictor of future NBA shooting performance.
+
+These findings suggest that a player's observed three-point percentage may not capture all available information about their shooting ability. Other statistics, including free-throw percentage and shooting volume, could potentially improve estimates or help explain differences between players with similar observed shooting percentages.
+
+However, predicting NBA shooting performance from collegiate statistics is a different problem from estimating shooting reliability within collegiate basketball itself.
+
+Differences between the NBA and NCAA in season length, player development, competition, shooting conditions, and population characteristics mean that reliability estimates obtained from one league should not automatically be assumed to apply to the other.
+
+Even when comparing players with identical numbers of attempts, differences in the distribution of underlying shooting abilities may lead to different population-level reliability estimates.
+
+Applying a consistent statistical methodology independently to both leagues would provide an opportunity to investigate whether the relationships observed in NBA data generalize to collegiate basketball.
+
+## Research Gap and Proposed Contribution
+
+The problem of separating shooting ability from random variation is well established within sports analytics. Previous research has investigated shooting percentage stabilization, regression to the mean, Bayesian estimation, and the prediction of future shooting performance.
+
+Recent public work, particularly @courtlens2026, has also combined empirical reliability analysis with Bayesian estimation and predictive validation. Therefore, the contribution of the present study is not the introduction of an entirely new statistical methodology.
+
+Instead, this study seeks to examine three-point shooting reliability through a unified framework that explicitly distinguishes between estimation precision, empirical repeatability, and predictive performance.
+
+A primary objective is to investigate how different statistical definitions of reliability influence the conclusions that can be drawn about individual players. Rather than attempting to identify a single universal stabilization threshold, the study will examine how uncertainty and reliability change across different sample sizes, player populations, and time horizons.
+
+The study will also compare classical estimation methods with fixed-prior and empirical Bayes estimators to determine whether incorporating population-level information improves player evaluation and future shooting predictions. These methods will be evaluated using chronological held-out data to assess their predictive effectiveness under conditions that more closely resemble real-world player evaluation.
+
+An additional objective is to translate the statistical findings into practical basketball applications. Instead of evaluating players exclusively through observed or adjusted shooting percentages, the study will explore how uncertainty intervals and probability-based comparisons can provide additional insight into player ability, shooting improvement, and the strength of evidence supporting particular player evaluations.
+
+The initial analysis will focus on NBA regular-season data from the 2019–20 through 2025–26 seasons. Following the completion of the NBA analysis, the research will be extended to NCAA Division I men's basketball to investigate whether similar statistical relationships exist across different competitive environments.
+
+Ultimately, the purpose of this research is to develop a more complete understanding of what observed three-point shooting percentages can tell us about player ability, how confidently those conclusions can be drawn, and how that information can be used to improve future player evaluations.
