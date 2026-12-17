@@ -2,7 +2,7 @@
 title: "Research Design and Protocol"
 subtitle: "Beyond the Percentage: A Statistical Analysis of Three-Point Shooting Reliability"
 author: "Alexander Abrego"
-date: "2026-12-14"
+date: "2026-12-17"
 bibliography: ../references.bib
 format:
   html:
@@ -14,123 +14,92 @@ format:
 
 ## Background and Motivation
 
-Three-point shooting percentage is commonly used to evaluate a basketball player's shooting ability. However, observed shooting percentages are influenced by both the player's underlying ability and the amount of information available to estimate that ability. Players accumulate substantially different numbers of shooting attempts, making direct comparisons of their percentages potentially misleading.
+Three-point shooting percentage is one of the most common statistics used to evaluate a basketball player's shooting ability. However, comparing percentages without considering attempt volume can be misleading. A player who shoots 40% on 100 attempts is not necessarily a better shooter than a player who shoots 37% on 500 attempts.
 
-Previous research has demonstrated that three-point shooting percentage contains considerable sampling variability and may exhibit relatively weak persistence across separate periods of performance [@blackport2014; @franks2016; @cannon2012]. Other studies have shown that incorporating information beyond a player's observed shooting percentage through statistical shrinkage can improve estimation and prediction [@brown2008; @hadley2018; @medvedovsky2026].
+Previous research has demonstrated that three-point shooting percentage contains substantial sampling variability and may exhibit weak persistence across separate periods of performance [@blackport2014; @franks2016; @cannon2012]. Statistical shrinkage offers a potential improvement over raw shooting percentage by incorporating information beyond a player's individual shooting results [@brown2008; @hadley2018; @medvedovsky2026].
 
-While these studies address similar basketball questions, they differ in how they define shooting reliability and how they evaluate the effectiveness of their statistical methods. A sample size that provides adequate estimation precision may not provide strong empirical repeatability, and an estimator that produces more stable historical estimates may not necessarily provide more accurate future predictions.
+The purpose of this study is to determine how much observed shooting performance tells us about a player's underlying conversion probability, how confident we can be in that estimate, and whether alternative statistical estimators improve future predictions.
 
-This study will investigate these relationships through a statistical framework that distinguishes between estimation precision, empirical repeatability, and predictive performance. The goal is to develop a better understanding of what observed three-point shooting percentages can tell us about player ability, how much confidence should be placed in those observations, and whether alternative statistical estimators can improve player evaluation.
+## Study Design and Scope
 
-## Study Design
+This study is a retrospective observational analysis of NBA regular-season player-game box score data from the 2019–20 through 2025–26 seasons.
 
-This study will be conducted as a retrospective observational study using historical basketball player-game box score data.
+The analysis will combine probability modeling, statistical simulation, classical inference, empirical reliability analysis, Bayesian estimation, and chronological predictive validation. Findings will be applied to practical basketball questions, including small-sample player evaluation, shooting improvement, and comparisons between players with different shooting volumes.
 
-The initial version of the study will focus on NBA regular-season games from the 2019–20 through 2025–26 seasons. The analysis will combine probability modeling, statistical simulation, statistical inference, reliability analysis, Bayesian estimation, and predictive validation.
+Following the completion of the NBA study, the methodology will be extended to NCAA Division I men's basketball.
 
-Following the completion of the NBA analysis, the research will be extended to NCAA Division I men's basketball. The collegiate analysis will apply a consistent statistical framework while accounting for differences in the underlying player populations and competitive environments.
+# Research Questions and Hypotheses
 
-## Research Purpose
-
-The primary purpose of this study is to determine how much information observed three-point shooting performance provides about a player's underlying conversion probability and whether accounting for statistical uncertainty improves the evaluation and prediction of shooting performance.
-
-The study is also intended to translate statistical findings into practical basketball applications, including the evaluation of small-sample shooters, identification of potential shooting improvements, comparison of players with different shooting volumes, and the assessment of player evaluation metrics.
-
-# Research Objectives
-
-The research will be organized around six primary objectives:
-
-1. Develop a theoretical understanding of sampling variability in three-point shooting through probability models and statistical simulation.
-2. Quantify the relationship between shooting volume and the precision of individual shooting estimates.
-3. Evaluate the empirical repeatability of observed three-point shooting percentages across separate samples and time periods.
-4. Investigate the extent to which statistical shrinkage improves estimates of underlying shooting probability.
-5. Determine whether shrinkage-based estimators improve predictions of future shooting performance relative to conventional estimators.
-6. Develop uncertainty-aware methods of player evaluation that can be applied to practical basketball decisions.
-
-A secondary objective, following the completion of the NBA study, is to evaluate whether the statistical relationships identified in professional basketball generalize to NCAA Division I men's basketball.
-
-# Research Questions
+## Research Questions
 
 The study will address the following research questions.
 
 | ID | Research question |
 |---|---|
-| RQ1 | How much observed variation in three-point shooting percentages is consistent with random sampling variability? |
+| RQ1 | To what extent is observed shooting variability consistent with the sampling variability expected under a binomial model? |
 | RQ2 | How many three-point attempts are required to estimate a player's underlying conversion probability with a specified level of precision? |
 | RQ3 | How does the repeatability of three-point shooting percentage change with attempt volume, player population, and time horizon? |
 | RQ4 | To what extent do unusually high or low observed shooting percentages regress toward the mean in subsequent samples? |
-| RQ5 | Can fixed-prior and empirical Bayes estimators improve upon estimates of shooting ability? |
+| RQ5 | Under what conditions do fixed-prior and empirical Bayes estimators reduce estimation error relative to raw shooting percentage? |
 | RQ6 | Do shrinkage-based estimators provide more accurate predictions of future shooting performance than raw shooting percentage and other baseline methods? |
 | RQ7 | How can statistical uncertainty be incorporated into the identification, comparison, and evaluation of individual shooters? |
 | RQ8 | How do shooting reliability, uncertainty, and the effectiveness of shrinkage differ between NBA and NCAA Division I basketball? |
 
 Research questions RQ1 through RQ7 will be addressed in the initial NBA study. RQ8 will be addressed in the subsequent NCAA extension.
 
-# Research Hypotheses
+## Research Hypotheses
 
-The following hypotheses represent the anticipated statistical relationships to be investigated throughout the study.
-
-## Theoretical Expectations
+### Theoretical Expectations
 
 **H1: Sampling uncertainty decreases as shooting volume increases.**
 
-Under the assumed binomial model, the variance of an observed shooting percentage decreases as the number of attempts increases. Players with smaller shooting samples are therefore expected to exhibit greater variability in their observed percentages.
+Under the binomial model, holding the underlying conversion probability constant, the variance of an observed shooting percentage decreases as attempt volume increases.
 
-This is a mathematical consequence of the assumed probability model rather than an empirical hypothesis requiring confirmation from basketball data. Statistical simulations will be used to illustrate this relationship, while observed basketball data will be examined to assess the suitability of the model.
+**H4: Statistical shrinkage can reduce estimation error relative to raw shooting percentage.**
 
-**H4: Statistical shrinkage can reduce overall estimation error relative to raw shooting percentage.**
+Shrinkage introduces bias but can reduce variance enough to improve mean squared error. The extent of this improvement depends on the prior distribution and underlying shooting population.
 
-By incorporating information from a broader population, shrinkage estimators are expected to reduce the variance of individual shooting estimates. Although this introduces bias for some players, the reduction in variance may result in lower overall mean squared error.
+These expectations will be investigated through theoretical analysis and simulation, where the underlying conversion probabilities are known. H1 follows directly from the assumed probability model rather than constituting an empirical hypothesis.
 
-This expectation depends on the suitability of the prior distribution and the population being studied. Its theoretical properties will be examined through simulation, where the underlying shooting probabilities are known.
+### Empirical Hypotheses
 
-## Empirical Hypotheses
+**H2:** Extreme shooting percentages observed over smaller samples tend to regress toward the population mean in subsequent non-overlapping samples.
 
-**H2: Extreme shooting percentages observed over smaller samples tend to regress toward the population mean in subsequent samples.**
+**H3:** Three-point shooting percentage exhibits greater empirical repeatability as attempt volume increases within comparable player populations.
 
-Players who produce unusually high or low shooting percentages over limited attempts are expected, on average, to exhibit less extreme performances in subsequent independent samples.
+**H5:** Empirical Bayes estimates improve out-of-sample predictive performance relative to raw shooting percentage.
 
-**H3: Three-point shooting percentage exhibits greater empirical repeatability as the number of attempts increases.**
+**H6:** The predictive benefits of shrinkage are greater when less individual shooting information is available.
 
-The relationship between observed shooting percentages across separate samples is expected to strengthen as shooting volume increases, particularly when comparisons are made within comparable player populations.
+### Primary Hypothesis
 
-**H5: Empirical Bayes shooting estimates improve out-of-sample predictive performance relative to raw shooting percentage.**
+H5 is the primary empirical hypothesis of the study and will be evaluated using held-out within-season shooting forecasts. H2, H3, and H6 will serve as supporting empirical investigations, while H1 and H4 establish the theoretical motivation for the statistical methods.
 
-Incorporating population-level information into individual shooting estimates is expected to produce more accurate predictions of future shooting performance than relying exclusively on observed shooting percentage.
-
-**H6: The predictive benefits of statistical shrinkage are greater for lower-volume shooters.**
-
-Because observed shooting percentages contain greater sampling variability at smaller attempt totals, shrinkage is expected to provide larger predictive improvements when less individual shooting information is available.
-
-## Primary Hypothesis
-
-H5 will serve as the primary empirical hypothesis of the study. Its evaluation will determine whether the proposed empirical Bayes estimator provides a measurable improvement over raw shooting percentage when predicting future shooting outcomes.
-
-H2, H3, and H6 will serve as supporting empirical investigations. H1 and H4 will establish and illustrate the theoretical statistical motivation for the proposed methodology.
-
-The study will report findings regardless of whether they support the anticipated relationships. A lack of predictive improvement from empirical Bayes estimation will be considered a valid research outcome rather than a reason to retrospectively modify the evaluation framework.
+Findings will be reported regardless of whether they support the anticipated relationships.
 
 # Statistical Framework and Definitions
 
 ## Statistical Estimand
 
-A player's underlying shooting ability is not directly observable. Instead, the available data consists of observed shooting outcomes recorded under varying playing conditions.
+The primary statistical estimand, $p_i$, is player $i$'s underlying probability of converting a three-point attempt over a specified period and under their observed mix of shooting opportunities.
 
-For the purposes of this study, the primary statistical estimand is defined as a player's underlying probability of converting a three-point attempt over a specified period and under their observed mix of shooting opportunities.
+For a positive number of attempts, the observed shooting percentage is defined as
 
-Let $p_i$ represent the underlying three-point conversion probability of player $i$ during the relevant period.
+$$
+\hat{p}_i = \frac{x_i}{n_i},
+$$
 
-The study will attempt to estimate $p_i$ using observed three-point makes and attempts while accounting for the uncertainty associated with the available sample.
+where $x_i$ is the number of made three-pointers and $n_i$ is the number of attempted three-pointers.
 
-This estimand should not be interpreted as a context-independent measure of shooting talent. Differences in shot selection, defensive pressure, offensive role, and other playing conditions may contribute to differences in underlying conversion probabilities.
+The goal is to estimate $p_i$ and quantify the uncertainty associated with $\hat{p}_i$.
 
-Consequently, changes in estimated shooting probability will not necessarily establish that a player's shooting mechanics or intrinsic shooting ability have changed.
+Because the analysis does not account for shot difficulty, defensive pressure, or offensive role, $p_i$ should not be interpreted as a context-independent measure of shooting talent. Changes in conversion probability do not necessarily indicate changes in a player's intrinsic shooting ability.
 
 ## Defining Shooting Reliability
 
-Previous research has approached shooting reliability through several related but distinct statistical concepts. Historical stabilization research has examined the consistency of observed shooting percentages, while other approaches have focused on optimizing shooting forecasts through statistical shrinkage [@blackport2014; @franks2016; @medvedovsky2026].
+Previous research has used different definitions of shooting reliability, ranging from internal consistency to predictive performance [@blackport2014; @franks2016; @medvedovsky2026].
 
-This study will distinguish between three primary dimensions of shooting reliability.
+This study will distinguish between three related statistical concepts.
 
 | Dimension | Definition | Primary analytical approach |
 |---|---|---|
@@ -138,71 +107,40 @@ This study will distinguish between three primary dimensions of shooting reliabi
 | Repeatability | The extent to which observed shooting performance remains consistent across separate samples | Split-sample correlations and season-to-season analysis |
 | Predictability | The extent to which available shooting information accurately predicts future outcomes | Chronological held-out predictive validation |
 
-These concepts will be evaluated separately throughout the study.
+These concepts address different questions and will be evaluated separately. A precise estimate of past shooting performance may still be a poor predictor of future performance if a player's ability or shooting conditions change.
 
-A shooting percentage may be estimated with relatively high precision without exhibiting strong predictive performance if the player's underlying shooting conditions change. Similarly, a statistic may demonstrate population-level repeatability while still containing substantial uncertainty at the individual player level.
+The study will therefore avoid defining reliability through a single universal attempt threshold.
 
-The study will therefore avoid treating shooting reliability as a property that is achieved after a single universal number of attempts.
+## Statistical Assumptions
 
-## Observed Performance and Underlying Ability
+The foundational probability model relies on the following working assumptions:
 
-The observed three-point shooting percentage of a player is defined as
+1. Each shooting attempt results in either a make or a miss.
+2. Shooting outcomes are conditionally independent within the modeled sample.
+3. The underlying conversion probability remains constant within the modeled player-period.
+4. Players represented by a common Bayesian prior are reasonably exchangeable before accounting for their individual shooting results.
 
-$$
-\hat{p}_i = \frac{x_i}{n_i},
-$$
-
-where $x_i$ represents the number of made three-pointers and $n_i$ represents the number of attempted three-pointers.
-
-The observed percentage $\hat{p}_i$ is an estimate of the underlying conversion probability $p_i$. The difference between the two quantities may arise from random variation, changing shooting conditions, or limitations of the assumed statistical model.
-
-A central objective of the study is to investigate this distinction and evaluate methods that account for the uncertainty associated with observed performance.
+The binomial and Beta-Binomial models are statistical approximations rather than exact representations of basketball shooting. The suitability of these assumptions will be examined through simulation, empirical diagnostics, predictive validation, and sensitivity analysis.
 
 # Data and Study Population
 
 ## Primary Data Source
 
-The intended primary data source is historical player-game box score data made available through the `hoopR` R package.
+Historical player-game box score data will initially be collected using the `hoopR` R package. Historical coverage, completeness, variable definitions, and the underlying data provider will be verified during the collection phase.
 
-The data source will be evaluated during the collection phase to verify its coverage, completeness, variable definitions, historical availability, and suitability for the proposed analyses. The underlying provider and collection methodology will be documented explicitly.
+Alternative public data sources will be considered if the intended source does not meet the requirements of the study. Source selection will account for data accuracy, reproducibility, historical consistency, and redistribution restrictions.
 
-If the intended source does not provide sufficient historical coverage or reliable shooting records, alternative public basketball data sources will be evaluated before the analytical dataset is finalized.
+## Study Period and Population
 
-Data source selection will prioritize accuracy, reproducibility, consistent historical coverage, and appropriate usage and redistribution practices.
+The initial study will include NBA regular-season games from 2019–20 through 2025–26, with seasons identified by their ending calendar year (2020–2026).
 
-## Study Period
+The underlying dataset will retain all valid player-game observations, including players with limited or zero three-point attempts. Additional eligibility requirements will be established for analyses requiring separate shooting samples or future observations.
 
-The initial study will examine the following NBA regular seasons.
-
-| Season | Season-ending identifier |
-|---|---:|
-| 2019–20 | 2020 |
-| 2020–21 | 2021 |
-| 2021–22 | 2022 |
-| 2022–23 | 2023 |
-| 2023–24 | 2024 |
-| 2024–25 | 2025 |
-| 2025–26 | 2026 |
-
-Seasons will be represented using their ending calendar year to maintain consistent identifiers throughout the analytical datasets.
-
-The inclusion of seasons affected by changes in scheduling and season length will be acknowledged. Sensitivity analyses may be conducted to determine whether these seasons materially influence the results.
-
-## Study Population
-
-The target population for the initial analysis consists of NBA players participating in regular-season games during the specified study period.
-
-The analytical population will vary according to the requirements of each statistical investigation.
-
-Descriptive analyses will retain the broadest feasible population, while analyses requiring separate shooting samples or future performance observations will apply additional eligibility criteria.
-
-Players will not be excluded from the underlying dataset solely because they have limited shooting attempts. Low-volume shooters are particularly relevant to the statistical questions being investigated.
+Seasons affected by atypical scheduling or season length will be considered in sensitivity analyses.
 
 ## Units of Observation and Analysis
 
 The primary observational unit will be an individual player-game record.
-
-Several additional analytical units will be constructed from the original observations.
 
 | Analytical unit | Description | Intended application |
 |---|---|---|
@@ -212,7 +150,7 @@ Several additional analytical units will be constructed from the original observ
 | Shooting sample | A defined subset of games or attempts | Precision and split-sample reliability |
 | Player forecast observation | Historical shooting information paired with a subsequent non-overlapping outcome sample | Predictive validation |
 
-All shooting percentages will be calculated after aggregating makes and attempts within the relevant analytical unit. Game-level or period-level percentages will not be averaged without accounting for differences in attempt volume.
+Shooting percentages will be calculated by aggregating makes and attempts before computing the corresponding proportion. Unweighted averages of game-level percentages will not be used as estimates of cumulative shooting performance.
 
 ## Required Variables
 
@@ -237,57 +175,23 @@ Free-throw shooting information will be retained where available because previou
 
 However, incorporating free-throw performance directly into the primary shooting estimator is not required for the initial study.
 
-## Inclusion and Exclusion Criteria
+## Inclusion/Exclusion Criteria and Data Quality
 
-The underlying analytical dataset will include valid regular-season player-game observations within the specified historical period.
+The analytical dataset will include valid regular-season player-game observations within the specified study period.
 
-Records will be excluded or flagged when they contain:
+Records will be flagged and resolved or excluded when they contain:
 
-- Invalid or missing essential player or game identifiers.
+- Missing or invalid essential player or game identifiers.
 - Unverified season or competition classifications.
-- Missing essential three-point shooting counts.
-- Negative or otherwise impossible shooting totals.
-- Three-point makes exceeding three-point attempts.
-- Duplicate observations that cannot be reconciled with the intended player-game grain.
+- Missing or invalid game dates.
+- Missing, negative, or otherwise impossible shooting counts.
+- Three-point makes exceeding attempts.
+- Unresolved duplicate player-game observations.
 - Games outside the defined regular-season population.
 
-Observations containing zero three-point attempts will be retained when otherwise valid. Their shooting percentages will be treated as undefined rather than assigned a value of zero.
+Valid zero-attempt observations will be retained, with shooting percentages treated as undefined rather than zero. Additional attempt requirements and resulting sample sizes will be documented separately for each analysis.
 
-Additional minimum-attempt requirements will be established separately for specific analyses, particularly those requiring multiple non-overlapping shooting samples.
-
-Analysis-specific eligibility criteria and the resulting sample sizes will be documented before interpreting the corresponding results.
-
-## Data Quality and Preparation
-
-The original data will be preserved separately from standardized analytical datasets.
-
-Data validation will examine historical coverage, missing values, duplicate records, identifier consistency, chronological ordering, shooting count validity, and aggregation accuracy.
-
-Player-game records will be standardized into a consistent schema before constructing player-season, cumulative, and split-sample datasets.
-
-Data preparation procedures will be designed so that observations from future games or seasons cannot inadvertently enter historical shooting estimates used for predictive evaluation.
-
-# Statistical Assumptions
-
-The foundational statistical model will treat three-point shooting outcomes as Bernoulli trials with an underlying probability of success.
-
-When aggregated across a specified number of attempts, shooting makes will be modeled using the binomial distribution.
-
-The primary working assumptions are:
-
-1. Each shooting attempt has two possible outcomes: a made or missed three-pointer.
-2. Shooting outcomes are conditionally independent within the modeled sample.
-3. The underlying conversion probability remains approximately constant within the specified player-period.
-4. Observed shooting opportunities provide information relevant to the underlying conversion probability being estimated.
-5. Players included in a common population-level Bayesian prior are reasonably exchangeable before their individual shooting information is considered.
-
-These assumptions simplify the statistical problem but do not fully describe the basketball environment.
-
-Individual attempts differ in difficulty, shooting conditions may change over time, and outcomes may exhibit dependencies not captured by the binomial model. Players also differ in offensive roles and shot opportunities, which may affect the appropriateness of a common population-level prior.
-
-The binomial and Beta-Binomial models will therefore be treated as statistical approximations rather than exact representations of the shooting process.
-
-Where possible, the consequences of these assumptions will be investigated through simulation, empirical diagnostics, predictive evaluation, and sensitivity analyses.
+Raw data will be preserved separately from standardized datasets. Validation will assess historical coverage, identifier consistency, chronological ordering, missingness, and aggregation accuracy.
 
 # Statistical Analysis Plan
 
@@ -305,374 +209,142 @@ The analysis will examine:
 - The proportion of players accumulating sufficient attempts for different analytical requirements.
 - Differences between player-weighted and attempt-weighted population summaries.
 
-A distinction will be maintained between the league-wide shooting percentage,
+League-wide shooting percentages will be distinguished from averages of individual player percentages, as the former gives greater weight to higher-volume shooters.
+
+Exploratory analyses used to inform methodological decisions will be restricted to development-season data.
+
+## Probability Modeling and Statistical Simulation
+
+Individual three-point attempts will be modeled as Bernoulli trials, with aggregated shooting outcomes represented by a binomial distribution:
 
 $$
-\hat{p}_{\text{league}} =
-\frac{\sum_i x_i}{\sum_i n_i},
+X_i \mid n_i,p_i \sim \operatorname{Binomial}(n_i,p_i).
 $$
 
-and the arithmetic average of individual player shooting percentages,
+Under this model, the observed shooting proportion is the maximum likelihood estimator of $p_i$, with variance
 
 $$
-\bar{p}_{\text{player}} =
-\frac{1}{N}\sum_{i=1}^{N}\frac{x_i}{n_i},
+\operatorname{Var}(\hat{p}_i) = \frac{p_i(1-p_i)}{n_i}.
 $$
 
-where the latter is calculated only for players with positive attempt totals.
+Monte Carlo simulations across different underlying probabilities and attempt volumes will examine sampling distributions, the law of large numbers, the central limit theorem, extreme shooting outcomes, confidence interval coverage, and the bias, variance, and mean squared error of alternative estimators.
 
-The league-wide percentage gives greater influence to players who take more shots, whereas the player-average percentage gives equal influence to each eligible player.
+Simulations will also examine how differences in underlying player ability affect population-level reliability.
 
-These quantities serve different statistical purposes and will not be assumed to represent the same population parameter.
-
-Exploratory analyses used to inform model selection or methodology will be conducted using development-season data rather than the final held-out test seasons.
-
-## Probability Modeling
-
-Individual three-point attempts will initially be modeled as Bernoulli random variables:
-
-$$
-Y_{ij} \sim \operatorname{Bernoulli}(p_i),
-$$
-
-where $Y_{ij}$ represents the outcome of attempt $j$ by player $i$.
-
-The observed outcome is represented as
-
-$$
-Y_{ij} =
-\begin{cases}
-1, & \text{if the attempt is made},\\
-0, & \text{if the attempt is missed}.
-\end{cases}
-$$
-
-Under the assumed independence and constant-probability conditions, the total number of made three-pointers follows a binomial distribution:
-
-$$
-X_i \mid n_i,p_i
-\sim \operatorname{Binomial}(n_i,p_i).
-$$
-
-The expected number of makes and corresponding variance are
-
-$$
-E[X_i] = n_i p_i
-$$
-
-and
-
-$$
-\operatorname{Var}(X_i) = n_i p_i(1-p_i).
-$$
-
-The variance of the observed shooting proportion is therefore
-
-$$
-\operatorname{Var}(\hat{p}_i)
-=
-\frac{p_i(1-p_i)}{n_i}.
-$$
-
-These relationships will establish the theoretical foundation for examining sampling variability, estimation precision, and the potential benefits of statistical shrinkage.
-
-## Statistical Simulation
-
-Monte Carlo simulation will be used to examine the behavior of shooting percentages under controlled statistical conditions.
-
-Unlike observed basketball data, simulated shooting data allows the underlying conversion probability to be specified in advance. This provides a setting in which the accuracy and uncertainty of statistical estimators can be evaluated against known parameter values.
-
-The simulation analysis will investigate:
-
-- Sampling distributions of observed shooting percentages.
-- The effects of increasing attempt volume.
-- The probability of observing unusually high or low shooting percentages.
-- The law of large numbers and central limit theorem.
-- The empirical coverage of alternative confidence interval methods.
-- Bias, variance, and mean squared error of shooting estimators.
-- The relationship between sampling variability and population-level differences in underlying ability.
-
-Simulations will be conducted across multiple underlying shooting probabilities and sample sizes.
-
-A supplementary model-checking analysis will compare simulated shooting variability with observed game-level performance. This will help assess whether actual shooting outcomes exhibit greater variability than expected under the simplified binomial assumptions.
-
-Random seeds and simulation parameters will be recorded to ensure reproducibility.
-
-## Classical Statistical Estimation
-
-The binomial likelihood will be used to derive the maximum likelihood estimator of an individual player's underlying shooting probability.
-
-The likelihood function is
-
-$$
-L(p_i \mid x_i,n_i)
-=
-\binom{n_i}{x_i}
-p_i^{x_i}(1-p_i)^{n_i-x_i}.
-$$
-
-For a positive number of attempts, the corresponding maximum likelihood estimator is
-
-$$
-\hat{p}_{i,\text{MLE}}
-=
-\frac{x_i}{n_i}.
-$$
-
-This estimator is equivalent to conventional three-point shooting percentage.
-
-Under the assumed binomial model, the estimator is unbiased, although its variance may be substantial when relatively few attempts are available.
-
-The maximum likelihood estimator will serve as the foundational individual estimator against which alternative shrinkage-based methods are compared.
+Observed game-level shooting variability will be compared with binomial expectations to assess the suitability of the model. Simulation parameters and random seeds will be recorded for reproducibility.
 
 ## Confidence Intervals and Estimation Precision
 
-Confidence intervals will be used to quantify the uncertainty surrounding observed shooting percentages.
+Wald, Wilson score, and exact binomial confidence intervals will be compared through theoretical analysis and simulated coverage, particularly at small sample sizes and extreme observed proportions.
 
-The analysis will examine the properties of several interval estimation methods, including the Wald interval, Wilson score interval, and exact binomial interval.
+The Wilson score interval is the intended primary frequentist interval, subject to the methodological comparison. A 95% confidence level will serve as the primary reporting standard.
 
-These methods will be compared through theoretical examination and simulated coverage analysis, with particular attention to smaller sample sizes and extreme observed proportions.
-
-The Wilson score interval is intended to serve as the primary frequentist interval for individual shooting estimates, subject to the findings of the methodological comparison.
-
-A confidence level of 95% will be used as the primary reporting standard.
-
-Sample-size analysis will examine the number of attempts required to achieve approximate precision targets of:
-
-- Within five percentage points.
-- Within three percentage points.
-- Within two percentage points.
-
-An initial approximation will be obtained using
+Sample-size analysis will examine the number of attempts required to achieve approximate margins of error of five, three, and two percentage points using
 
 $$
-n \approx
-\frac{z_{1-\alpha/2}^{2}p(1-p)}{d^2},
+n \approx \frac{z_{1-\alpha/2}^{2}p(1-p)}{d^2},
 $$
 
-where $d$ represents the desired margin of error.
+where $d$ is the desired margin of error.
 
-Because the underlying probability is unknown and interval widths may vary with observed outcomes, precision requirements will be examined across multiple assumed shooting probabilities rather than reported as a single universal sample-size requirement.
-
-These results will be interpreted as model-based precision benchmarks, not empirical stabilization thresholds.
+Precision requirements will be evaluated across multiple underlying probabilities and interpreted as model-based benchmarks rather than empirical stabilization thresholds.
 
 ## Hypothesis Testing
 
-Frequentist hypothesis tests will be used to investigate individual shooting performance relative to specified benchmarks and to examine changes in shooting percentages across separate periods.
+Frequentist hypothesis tests will evaluate shooting performance relative to specified benchmarks and compare conversion probabilities across non-overlapping periods.
 
-Potential applications include:
-
-- Evaluating evidence that a player exceeds a specified shooting benchmark.
-- Comparing shooting performance across non-overlapping periods.
-- Assessing whether an observed improvement is consistent with sampling variability under a specified null hypothesis.
-
-For an individual comparison against a shooting benchmark $p_0$, a potential one-sided hypothesis test is
+For an individual comparison against a benchmark $p_0$, a one-sided hypothesis test may take the form
 
 $$
 H_0: p_i \leq p_0
 $$
 
-against
-
 $$
 H_A: p_i > p_0.
 $$
 
-Benchmark values will be defined explicitly and will reflect the intended basketball interpretation of the analysis.
+A significance level of 0.05 will serve as the initial testing standard. The Benjamini–Hochberg procedure will be considered for controlling the false discovery rate across appropriate families of player-level comparisons.
 
-A 5% significance level will serve as the initial frequentist testing standard.
-
-When conducting simultaneous tests across multiple players, the potential for false-positive findings will be addressed. The Benjamini–Hochberg procedure will be considered the primary multiple-testing adjustment for appropriate families of player-level hypotheses.
-
-Any tests will be interpreted alongside effect sizes, confidence intervals, model assumptions, and practical basketball significance.
-
-Statistical significance alone will not be treated as sufficient evidence of meaningful shooting improvement.
+Benchmark values and testing procedures will be established before evaluating the relevant hypotheses. Results will be interpreted alongside effect sizes, confidence intervals, model assumptions, and practical basketball significance.
 
 ## Empirical Reliability Analysis
 
-Empirical repeatability will be investigated by comparing observed shooting percentages across separate samples of player performance.
+Shooting repeatability will be evaluated using non-overlapping samples constructed from player-game records. Random game splits will examine consistency within a similar period, while chronological splits will examine persistence over time.
 
-The primary analysis will use non-overlapping shooting samples constructed from player-game records. Both randomly assigned game samples and chronological game samples will be considered because they address different aspects of repeatability.
+Provisional sample targets are 25, 50, 100, 150, 200, and 300 attempts per sample. Because observations are recorded at the game level, sample boundaries will occur between games. Realized attempt totals, eligible player counts, and elapsed time will be reported.
 
-Random game splits will primarily examine consistency across samples drawn from a similar period, while chronological splits will examine the persistence of performance across time.
+Pearson correlation will serve as the primary measure of repeatability, with Spearman correlation used to assess rank consistency. Repeated random splits and player-level bootstrap resampling will quantify uncertainty in the reliability estimates.
 
-Provisional shooting sample targets will include 25, 50, 100, 150, 200, and 300 attempts per sample.
+Where appropriate, the Spearman–Brown correction will be examined for comparable, equal-length split halves. Half-sample correlations and estimated full-sample reliability will be distinguished when reporting results.
 
-Because the primary data consists of game-level shooting totals rather than individual shot sequences, sample boundaries will occur at the game level. Realized attempt totals may therefore differ from their intended targets.
+Because correlation-based reliability depends on both sampling variability and differences in underlying player ability, two complementary populations will be examined:
 
-Actual sample sizes, eligible player counts, and elapsed time will be recorded.
+- Changing cohort: eligible players at each attempt threshold.
+- Fixed cohort: the same sufficiently high-volume players evaluated across multiple attempt thresholds.
 
-Pearson correlation will be used as the primary measure of linear split-sample repeatability, with Spearman correlation considered as a supporting measure of rank consistency.
+Regression to the mean will primarily be examined within seasons by comparing extreme shooting percentages from initial attempt samples with performance in subsequent non-overlapping samples. The analysis will evaluate how the magnitude of regression varies with initial attempt volume and player population.
 
-Repeated random splitting and bootstrap resampling will be used to examine the uncertainty surrounding estimated reliability.
+A secondary season-to-season analysis will examine longer-term shooting persistence and regression to the mean. Differences in player ability, offensive role, and shooting opportunities across seasons will be considered when interpreting these results.
 
-Where appropriate, the Spearman–Brown correction will be investigated as a method of translating equal-length split-half reliability into estimated full-sample reliability. Its assumptions and the distinction between half-sample and full-sample reliability will be documented before comparing results.
-
-The analysis will report reliability curves across different attempt totals rather than relying exclusively on a single stabilization threshold.
-
-## Player Population and Sample-Size Effects
-
-Correlation-based reliability depends on both the amount of measurement noise and the degree of variation in underlying ability within the population being examined.
-
-Increasing minimum-attempt requirements may change the composition of the analytical population. High-volume shooters may differ from lower-volume shooters in ability, role, or playing opportunities.
-
-To investigate this issue, the study will consider two complementary approaches.
-
-| Approach | Description |
-|---|---|
-| Changing-cohort analysis | Evaluate eligible players at each attempt threshold, allowing the population to change as the threshold increases |
-| Fixed-cohort analysis | Evaluate multiple sample sizes using a consistent population of sufficiently high-volume players |
-
-The changing-cohort analysis will reflect naturally occurring differences in shooting volume, while the fixed-cohort analysis will help isolate the relationship between sample size and repeatability within a more consistent population.
-
-Neither approach will be interpreted as fully eliminating selection bias.
-
-## Season-to-Season Reliability and Regression to the Mean
-
-A separate analysis will examine the persistence of shooting performance across consecutive seasons.
-
-Players with sufficient shooting observations in both seasons will be evaluated using correlations, changes in shooting percentages, and comparisons across initial performance and attempt-volume groups.
-
-The analysis will investigate whether players with extreme shooting percentages tend to produce less extreme results in subsequent samples.
-
-Regression to the mean will be interpreted as a population-level statistical phenomenon rather than a prediction that every individual player will move toward the average.
-
-Because players may experience changes in ability, offensive role, health, or playing opportunities between seasons, season-to-season repeatability will be distinguished from within-season reliability.
-
-The study will also document the selection effects associated with requiring players to appear and accumulate shooting attempts in consecutive seasons.
+Reliability curves will be reported with uncertainty intervals rather than reduced to a single universal stabilization threshold.
 
 ## Bayesian Estimation
 
-Bayesian estimation will be used to incorporate population-level shooting information into individual shooting estimates.
-
-A Beta distribution will serve as the primary prior distribution for an underlying three-point conversion probability:
+A Beta distribution will serve as the prior for an individual player's underlying conversion probability:
 
 $$
 p_i \sim \operatorname{Beta}(\alpha,\beta).
 $$
 
-Combined with the binomial likelihood,
+Combined with the binomial likelihood, the posterior distribution is
 
 $$
-X_i \mid p_i,n_i
-\sim \operatorname{Binomial}(n_i,p_i),
+p_i \mid x_i,n_i \sim
+\operatorname{Beta}(\alpha+x_i,\beta+n_i-x_i),
 $$
 
-the posterior distribution is
+with posterior mean
 
 $$
-p_i \mid x_i,n_i
-\sim
-\operatorname{Beta}
-(\alpha+x_i,\beta+n_i-x_i).
+\hat{p}_{i,\text{Bayes}} =
+\frac{x_i+\alpha}{n_i+\alpha+\beta}.
 $$
 
-The posterior mean is therefore
+This estimator shrinks observed shooting percentages toward the prior mean, with greater shrinkage applied when fewer individual attempts are available.
 
-$$
-\hat{p}_{i,\text{Bayes}}
-=
-\frac{x_i+\alpha}
-{n_i+\alpha+\beta}.
-$$
+### Fixed-Prior Estimation
 
-This estimator combines the player's observed shooting percentage with the prior mean.
+The fixed-prior estimator will use a historical shooting benchmark and a selected prior concentration, $\alpha+\beta$. Candidate concentrations will be evaluated using development data before the final specification is established.
 
-The prior can be expressed using a mean parameter,
+This approach is mathematically related to the padding methodology used in previous basketball research [@medvedovsky2026].
 
-$$
-\mu_0 =
-\frac{\alpha}{\alpha+\beta},
-$$
+### Empirical Bayes Estimation
 
-and a concentration parameter,
+The empirical Bayes estimator will estimate the Beta prior parameters by maximizing the Beta-Binomial marginal likelihood using eligible historical player shooting observations.
 
-$$
-m = \alpha+\beta.
-$$
+The historical population will therefore determine both the prior mean and the strength of shrinkage. Numerical optimization will be assessed for convergence, sensitivity to starting values, and the plausibility of the fitted prior.
 
-The posterior mean can then be written as
+Individual posterior distributions will condition on the estimated hyperparameters rather than fully accounting for uncertainty in the prior parameters.
 
-$$
-\hat{p}_{i,\text{Bayes}}
-=
-\frac{n_i}{n_i+m}\hat{p}_{i,\text{MLE}}
-+
-\frac{m}{n_i+m}\mu_0.
-$$
+### Bayesian Uncertainty Quantification
 
-This formulation illustrates how the influence of individual shooting performance increases as more attempts become available.
-
-The Bayesian estimation component will investigate the relationship between shrinkage, prior strength, sample size, and estimation uncertainty.
-
-## Fixed-Prior Estimation
-
-A fixed-prior estimator will be developed to establish a straightforward shrinkage benchmark.
-
-The prior will be specified using a historical shooting benchmark and a selected prior concentration. Candidate concentrations will be examined using development data, with the final specification established before evaluation on the held-out test seasons.
-
-This approach is mathematically related to the padding methodology used in previous applied basketball research [@medvedovsky2026].
-
-The study will examine whether combining observed player performance with a fixed quantity of population-level information improves estimation and prediction relative to raw shooting percentage.
-
-## Empirical Bayes Estimation
-
-An empirical Bayes estimator will be developed by estimating the parameters of the Beta prior distribution from historical player shooting data.
-
-Under the assumed hierarchical model, integrating over the latent shooting probability produces the Beta-Binomial marginal distribution:
-
-$$
-P(X_i=x_i\mid n_i,\alpha,\beta)
-=
-\binom{n_i}{x_i}
-\frac{B(x_i+\alpha,n_i-x_i+\beta)}
-{B(\alpha,\beta)},
-$$
-
-where $B(\cdot,\cdot)$ represents the Beta function.
-
-The prior parameters will be estimated by maximizing the marginal likelihood across eligible historical player observations.
-
-Numerical optimization procedures will be examined for convergence, sensitivity to starting values, and the plausibility of the resulting prior distribution.
-
-The empirical Bayes estimator will allow the historical shooting population to inform both the prior mean and the degree of shrinkage applied to individual players.
-
-Unlike a fully Bayesian hierarchical model, the primary empirical Bayes approach will treat the fitted hyperparameters as fixed when constructing individual posterior distributions. The implications of this approximation for uncertainty estimates will be acknowledged.
-
-## Bayesian Uncertainty Quantification
-
-Posterior distributions will be used to construct credible intervals and probability-based assessments of individual shooting performance.
-
-Potential quantities of interest include
+Posterior distributions will be used to construct credible intervals and calculate probabilities such as
 
 $$
 P(p_i > p_0 \mid x_i,n_i),
 $$
 
-representing the posterior probability that player $i$ exceeds a specified shooting benchmark.
+where $p_0$ represents a specified shooting benchmark.
 
-The analysis will distinguish between:
-
-- Uncertainty surrounding a player's underlying conversion probability.
-- Uncertainty surrounding future observed shooting performance.
-
-The former will be represented using the posterior distribution of $p_i$, while the latter will incorporate both parameter uncertainty and the sampling variability of future attempts.
-
-Posterior predictive distributions will be investigated as a method of quantifying uncertainty surrounding future shooting outcomes conditional on a specified number of attempts.
+Posterior predictive distributions will also be examined to quantify uncertainty in future shooting outcomes conditional on a specified number of attempts. Predictive intervals will be distinguished from credible intervals for the underlying conversion probability.
 
 # Predictive Validation Framework
 
 ## Prediction Objectives
 
-Predictive validation will determine whether alternative shooting estimators improve forecasts of future shooting performance under realistic information constraints.
+Within-season forecasting will serve as the primary prediction task. Shooting information from an earlier portion of a season will be used to predict performance over a subsequent, non-overlapping portion of the same season.
 
-The primary prediction objective will be within-season forecasting.
-
-Available shooting information from an earlier portion of a season will be used to estimate a player's conversion probability and predict performance in a subsequent, non-overlapping portion of the same season.
-
-Next-season shooting prediction will serve as a secondary objective.
-
-These prediction tasks will be evaluated separately because within-season and next-season performance may involve different degrees of change in player ability and shooting conditions.
+Next-season forecasting will serve as a secondary task. The two prediction horizons will be evaluated separately because player ability and shooting conditions may change between seasons.
 
 ## Chronological Data Partitioning
 
@@ -701,19 +373,15 @@ The final test period will not be used to select methods or optimize model speci
 
 ## Forecast Construction
 
-For the primary within-season forecasting task, observations will be constructed using an initial block of player shooting performance followed by a separate future outcome sample.
+Within-season forecasts will use an initial block of shooting observations followed by a non-overlapping future outcome sample.
 
-Provisional initial shooting sample targets will include 25, 50, 100, 150, 200, and 300 attempts, subject to data availability and appropriate sample sizes.
+Provisional initial sample targets are 25, 50, 100, 150, 200, and 300 attempts. Each forecast will have a defined cutoff, with only information available through that cutoff permitted as input.
 
-Each forecast will have an identifiable prediction cutoff representing the latest game whose information may be used.
+The minimum future attempt requirement and whether the outcome consists of a fixed subsequent attempt block or the remainder of the season will be established using development data. The input and outcome windows for next-season forecasting will also be specified before evaluation.
 
-Future observations must occur after this cutoff and must not overlap with the initial shooting sample.
+Actual attempt totals, game-level sample boundaries, elapsed time, and selection effects associated with future shooting opportunities will be documented.
 
-The required minimum future attempt total and whether the primary outcome sample consists of a fixed subsequent attempt block or the remainder of the season will be finalized using development data.
-
-Forecast sample construction will account for game-level boundaries, realized attempt totals, and the selection effects associated with requiring future shooting opportunities.
-
-All competing estimators will be evaluated using the same eligible forecast observations and future outcome samples.
+All competing estimators will be evaluated on identical eligible forecast observations and future outcomes.
 
 ## Comparison Models
 
@@ -728,6 +396,8 @@ The predictive evaluation will compare the following estimation approaches.
 | Empirical Bayes estimator | Combine the player's observed shooting performance with a population prior estimated from historical data |
 
 A historical population-prior-mean forecast may also be included as a diagnostic benchmark to determine whether incorporating individual shooting information improves upon population information alone.
+
+The fitted population prior mean and the historical attempt-weighted league average will be treated as distinct quantities.
 
 The historical player-average baseline will be constructed using an explicitly documented historical window and a predetermined fallback for players without sufficient prior observations.
 
@@ -747,35 +417,13 @@ A secondary sequential evaluation may examine the effect of updating the populat
 
 ## Evaluation Metrics
 
-Predictive performance will be evaluated using multiple metrics that capture different aspects of forecast accuracy.
-
 ### Primary Metrics
 
-**Mean absolute error**
+Mean absolute error (MAE) will measure the absolute difference between predicted conversion probabilities and observed future shooting percentages. Results will be reported in percentage points, with equal weight assigned to the defined player-season evaluation units.
 
-Mean absolute error will measure the average absolute difference between predicted conversion probabilities and observed future shooting percentages:
+The treatment of multiple forecasts from the same player-season and the aggregation of results across attempt thresholds will be specified before final evaluation.
 
-$$
-\operatorname{MAE}
-=
-\frac{1}{N}
-\sum_{i=1}^{N}
-|q_i-y_i|,
-$$
-
-where $q_i$ represents the predicted conversion probability and $y_i$ represents the observed future shooting proportion for forecast observation $i$.
-
-MAE will be reported in percentage points using equal weight for the defined player-season evaluation units. Where multiple forecasts exist for the same player-season, their treatment will be specified consistently before aggregation.
-
-MAE is intended to provide an interpretable measure of player-level predictive accuracy.
-
-**Log loss**
-
-Per-attempt log loss will evaluate the accuracy of predicted shooting probabilities using observed future makes and misses.
-
-For forecast observation $i$, let $k_i$ represent future makes and $m_i$ represent future attempts.
-
-The aggregated per-attempt log loss is
+Per-attempt log loss will evaluate probabilistic predictions using observed future makes and misses:
 
 $$
 \operatorname{LogLoss}
@@ -789,12 +437,12 @@ k_i\log(q_i)
 \right]
 }{
 \sum_i m_i
-}.
+},
 $$
 
-This metric evaluates the quality of probabilistic predictions without requiring individual shot-level records.
+where $q_i$ is the predicted conversion probability, $k_i$ is the number of future makes, and $m_i$ is the number of future attempts for forecast observation $i$.
 
-A consistent numerical clipping rule will be established before final evaluation to accommodate predictions equal to zero or one.
+A consistent probability clipping rule will be established before final evaluation to accommodate predictions of zero or one.
 
 ### Supporting Metrics
 
@@ -810,27 +458,21 @@ Player-weighted and attempt-weighted results will be distinguished because they 
 
 ## Primary Model Comparison
 
-The primary empirical comparison will evaluate the empirical Bayes estimator against raw shooting percentage on the held-out within-season forecasting task.
+The primary comparison will evaluate empirical Bayes against raw shooting percentage on the held-out within-season forecasting task using MAE and per-attempt log loss.
 
-Improvement will be measured using differences in MAE and per-attempt log loss.
+Paired player-level bootstrap resampling will be used to estimate uncertainty in performance differences while accounting for repeated observations from the same players.
 
-Uncertainty surrounding these differences will be assessed through paired bootstrap resampling, with resampling performed at the player level to account for repeated observations from the same individual.
+The magnitude, direction, and uncertainty of predictive differences will be reported for both primary metrics. Conflicting results will be acknowledged rather than resolved by retrospectively selecting the more favorable metric.
 
-Results will report the magnitude and direction of predictive differences alongside uncertainty intervals.
-
-Where primary metrics produce conflicting conclusions, the disagreement will be reported and investigated rather than resolved through retrospective metric selection.
-
-Comparisons against the remaining baseline models will provide additional context for interpreting the practical usefulness of empirical Bayes estimation.
+Comparisons with the remaining baseline models will establish whether empirical Bayes provides practical predictive value beyond simpler alternatives.
 
 ## Subgroup Evaluation
 
-Predictive performance will also be examined across different initial shooting volumes and forecast horizons.
+Predictive performance will be compared across initial attempt volumes and forecast horizons to examine whether shrinkage provides greater benefits when less individual shooting information is available.
 
-The subgroup analysis will investigate whether shrinkage provides greater benefits when relatively little individual shooting information is available.
+Eligible sample sizes and differences in player populations will be reported for each subgroup. Where feasible, matched-cohort comparisons will help distinguish the effects of sample size from differences between players.
 
-Sample sizes and eligibility differences will be reported for each subgroup.
-
-Subgroup findings that were not established in advance will be identified as exploratory and interpreted accordingly.
+Subgroup analyses that were not specified in advance will be identified as exploratory.
 
 ## Data Leakage Prevention
 
@@ -849,8 +491,6 @@ Any deviations from the planned evaluation framework will be documented in the p
 
 Sensitivity analyses will examine whether the primary findings depend heavily on particular statistical assumptions or analytical decisions.
 
-Potential investigations include the following.
-
 | Analytical decision | Sensitivity analysis |
 |---|---|
 | Attempt-volume requirements | Alternative minimum attempt thresholds |
@@ -865,216 +505,75 @@ Potential investigations include the following.
 | Benchmark definition | Alternative shooting standards for individual player evaluations |
 | Probability model | Comparison of theoretical binomial variability with observed game-level variability |
 
-The objective of these analyses is to assess the robustness of the research conclusions rather than identify the specification producing the most favorable results.
+Sensitivity analyses will assess whether the research conclusions remain consistent across reasonable alternative specifications.
 
-Sensitivity analyses that influence the selection of the primary methodology will be conducted using development data. Any additional analyses performed after examining final test results will be identified as exploratory.
+Analyses informing methodological selection will use development data. Prespecified sensitivity analyses will be distinguished from additional exploratory analyses motivated by final test results.
 
 # Practical Player Evaluation
 
-Following the statistical analysis and predictive evaluation, the resulting methods will be applied to individual player assessments.
+The statistical methods will be applied to individual player evaluations through four primary applications:
 
-The purpose of this component is to translate statistical findings into practical basketball information.
+- **Adjusted shooting estimates:** Compare raw and shrinkage-adjusted percentages, including uncertainty intervals and changes in player rankings.
+- **Probability-based classifications:** Estimate the probability that players exceed specified shooting benchmarks and distinguish evidence of strong or poor shooting from insufficient evidence.
+- **Player comparisons:** Examine how attempt volume and uncertainty affect comparisons between shooters, including posterior probabilities of differences in conversion ability where appropriate.
+- **Shooting improvement and decline:** Investigate notable changes in shooting performance using proportion comparisons, uncertainty intervals, regression-to-the-mean analysis, and subsequent performance.
 
-## Adjusted Shooting Estimates
+Shooting benchmarks and classification thresholds will be established before the relevant evaluations. Case studies will illustrate how the methods can inform basketball decisions without attributing observed changes to particular causal mechanisms.
 
-Player evaluations will compare observed three-point shooting percentages with shrinkage-adjusted estimates.
+# Research Scope and Future Extension
 
-The analysis will examine how accounting for attempt volume affects player rankings and the evaluation of unusually high or low shooting performances.
+## NCAA Division I Extension
 
-Point estimates will be accompanied by relevant uncertainty intervals rather than presented as precise measures of individual ability.
+Following completion of the NBA study, the statistical framework will be applied to NCAA Division I men's basketball using a comparable historical period, subject to data availability.
 
-## Probability-Based Classifications
+The collegiate dataset will follow a compatible player-game schema, with source-specific validation and independently fitted population priors.
 
-Posterior distributions will be used to estimate the probability that a player exceeds a defined shooting benchmark.
+Cross-league comparisons will examine estimation precision, empirical repeatability, season-to-season persistence, prior distributions, predictive benefits of shrinkage, and the availability of sufficient shooting samples.
 
-Potential classifications may distinguish between players with evidence of above-average shooting, players with evidence of below-average shooting, and players for whom the available data is insufficient to draw a confident conclusion.
+Differences in schedule length, shooting distance, competition, player development, and population characteristics will be considered. Comparisons will be descriptive rather than causal.
 
-Numerical benchmark values and probability thresholds will be defined explicitly and justified according to their intended basketball interpretation.
+## Scope Exclusions
 
-The analysis will avoid treating insufficient evidence of strong shooting as equivalent to evidence of poor shooting.
+The initial NBA study will not include detailed shot-quality modeling, optical tracking data, defender-specific adjustments, complex hierarchical regression, dynamic shooting ability models, causal analysis of player development, or collegiate-to-professional shooting projections.
 
-## Player Comparisons
-
-Selected player comparisons will illustrate how differences in attempt volume and statistical uncertainty influence shooting evaluations.
-
-A potential application is the comparison of a high-volume established shooter with a lower-volume player who has a higher observed shooting percentage.
-
-Where appropriate, uncertainty-aware comparisons may include the posterior probability that one player's underlying conversion probability exceeds another's under the specified model.
-
-## Shooting Improvement and Decline
-
-Selected case studies will examine players who experience notable changes in observed shooting percentage across separate periods.
-
-These investigations may incorporate proportion comparisons, confidence intervals, posterior distributions, regression-to-the-mean analysis, and subsequent shooting performance.
-
-The objective is to distinguish changes that are consistent with ordinary sampling variability from changes for which stronger statistical evidence exists.
-
-The results will not be interpreted as establishing the cause of any observed shooting improvement or decline.
-
-# NCAA Division I Extension
-
-Following the completion and publication of the initial NBA study, the methodology will be extended to NCAA Division I men's basketball.
-
-The extension will investigate whether the statistical relationships identified in NBA shooting performance are consistent with those observed in collegiate basketball.
-
-Where data availability permits, the analysis will use a comparable historical study period beginning with the 2019–20 season.
-
-The collegiate data will be standardized to a compatible player-game schema, with source-specific collection and validation procedures.
-
-The statistical models and empirical Bayes priors will be fitted independently to the NCAA population rather than assuming that parameters estimated from NBA players are directly applicable.
-
-Cross-league comparisons will focus on:
-
-- Estimation uncertainty at comparable attempt totals.
-- Empirical shooting repeatability.
-- Season-to-season persistence.
-- Differences in estimated population prior distributions.
-- Predictive benefits of statistical shrinkage.
-- Availability of sufficient shooting samples for practical player evaluation.
-
-Differences in schedule length, shooting environments, player development, competition, and selection will be considered when interpreting the results.
-
-Cross-league comparisons will be descriptive and statistical rather than causal. Differences between the NBA and NCAA will not be attributed exclusively to the level of competition.
-
-Predicting future NBA performance from collegiate shooting data is outside the primary scope of the extension.
+NCAA data collection and analysis will begin after completion of the NBA study.
 
 # Anticipated Limitations
 
-Several limitations are expected to influence the interpretation of the study.
+| Limitation | Implication |
+|---|---|
+| Shooting context | Box score data cannot fully account for shot difficulty, defensive pressure, location, or offensive role. Estimated conversion probability is not a context-independent measure of shooting talent. |
+| Binomial assumptions | Dependence between attempts or changing conversion probabilities may affect the validity of theoretical uncertainty estimates and hypothesis tests. |
+| Changes in player ability | Historical performance may become less representative of current or future ability, particularly across seasons. |
+| Selection and survivor bias | Minimum attempt requirements and consecutive-season eligibility may disproportionately represent established players and high-volume shooters. |
+| Population prior assumptions | Differences in player roles and shooting opportunities may limit the appropriateness of a common population prior. |
+| Empirical Bayes uncertainty | Posterior intervals condition on estimated hyperparameters and do not fully account for uncertainty in the fitted prior. |
+| Predictive outcome uncertainty | Future observed shooting percentages contain sampling variability and do not directly reveal underlying conversion probabilities. |
+| Game-level data granularity | Individual shot sequences and exact attempt-level sample boundaries may not be available. |
 
-## Shooting Context
+These limitations will be considered when interpreting the findings and investigated through model diagnostics and sensitivity analyses where possible.
 
-The primary data consists of player-game box scores rather than detailed shot-level or tracking information.
+# Reproducibility and Research Integrity
 
-As a result, the analysis cannot fully account for shot difficulty, defender proximity, shot location, offensive role, or other factors that influence shooting outcomes.
+## Computational Reproducibility
 
-Research incorporating shot trajectory and contextual information has demonstrated the potential value of information beyond conventional makes and misses [@dalygrafstein2019; @mcreynolds2026].
+The study will use R and RStudio for statistical analysis, Quarto for research documentation, Git and GitHub for version control, and `renv` for dependency management. DuckDB and Parquet will support analytical data preparation and storage.
 
-The estimators developed in this study should therefore be interpreted as measures of conversion probability under observed shooting conditions rather than context-adjusted measures of shooting talent.
+Data sources, collection procedures, statistical methods, model specifications, random seeds, and computational dependencies will be documented. Automated tests will be developed to verify essential data-processing and statistical functions.
 
-## Independence and Constant Probability Assumptions
+The final research outputs will include a manuscript in HTML and PDF formats, supporting analytical notebooks, reusable code, data documentation, reproduction instructions, and practical player evaluation outputs.
 
-The foundational binomial model assumes independent shooting outcomes and an approximately constant probability of success within a modeled sample.
+Data redistribution will comply with the terms of the underlying providers. Collection and regeneration instructions will be provided where direct redistribution is restricted.
 
-These assumptions may be violated by changing shot difficulty, fatigue, injuries, changes in playing conditions, or dependencies between attempts.
+## Exploratory and Confirmatory Research
 
-Violations may affect the accuracy of theoretical uncertainty estimates and the interpretation of statistical tests.
+Exploratory analysis will be used to understand the data and develop potential methods. Theoretical investigations and simulations will examine statistical properties under specified assumptions, while confirmatory analyses will evaluate predetermined hypotheses using appropriately separated observations.
 
-## Changes in Player Ability
-
-A player's underlying shooting ability may change over time.
-
-Historical shooting observations may therefore become less representative of current or future performance, particularly when samples span multiple seasons.
-
-The study will distinguish within-season estimation and prediction from longer-term evaluation where possible.
-
-## Selection and Survivor Bias
-
-Analyses requiring minimum shooting volumes or observations across consecutive seasons may disproportionately represent established players and high-volume shooters.
-
-Players who leave the league, receive fewer opportunities, or change offensive roles may be excluded from particular analytical samples.
-
-Consequently, findings obtained from eligible analytical populations may not generalize to all basketball players.
-
-## Population Prior Assumptions
-
-The primary empirical Bayes model assumes that players can be represented by a common population distribution of underlying shooting probabilities.
-
-Differences in position, role, shooting volume, and shot selection may limit the appropriateness of this assumption.
-
-Additionally, individual posterior uncertainty estimates will condition on fitted population hyperparameters and may not fully represent uncertainty associated with estimating those parameters.
-
-## Predictive Outcome Uncertainty
-
-Observed future shooting percentage is itself an uncertain estimate of a player's underlying conversion probability.
-
-Predictive validation will therefore evaluate performance against realized future shooting outcomes rather than directly observing a player's true underlying ability.
-
-Lower predictive error will provide evidence of improved forecasting performance but will not establish that the estimator perfectly recovers latent shooting ability.
-
-## Game-Level Data Granularity
-
-Because the primary dataset contains game-level shooting totals, exact individual shot sequences and precise attempt-level sample boundaries may not be available.
-
-Sample construction and reliability analysis must therefore account for the limitations of game-level observations.
-
-# Research Scope and Exclusions
-
-The initial study will prioritize statistical interpretation, uncertainty quantification, empirical reliability, and predictive validation using publicly available basketball box score data.
-
-The following areas are outside the primary scope of the initial NBA study:
-
-- Detailed shot-quality or expected field-goal percentage modeling.
-- Optical tracking and basketball trajectory analysis.
-- Defender-specific shooting adjustments.
-- Complex hierarchical Bayesian regression incorporating numerous player characteristics.
-- Dynamic time-series models of changing shooting ability.
-- Causal analysis of shooting development.
-- Collegiate-to-professional shooting projections.
-- NCAA data collection before completion of the initial NBA study.
-
-These methods may provide valuable directions for future research, but they are not necessary to address the primary objectives of the present study.
-
-# Reproducibility and Research Documentation
-
-The research will be conducted within RStudio using the R programming language.
-
-Quarto will be used to document statistical investigations and produce reproducible research outputs.
-
-Git and GitHub will provide version control and public access to the research code and documentation.
-
-The computational environment will be managed using `renv`, with required package dependencies recorded and reviewed as the research develops.
-
-DuckDB and Parquet will support structured data storage and reproducible analytical data preparation.
-
-The research repository will maintain a separation between:
-
-- Original data and standardized analytical datasets.
-- Reusable statistical and data-processing functions.
-- Scripts executing the research workflow.
-- Analytical Quarto documents.
-- Generated figures and tables.
-- Research documentation.
-- The final research manuscript.
-
-Data collection procedures, statistical methods, random seeds, model specifications, and relevant analytical decisions will be documented.
-
-Automated tests will be developed where appropriate to verify data integrity, statistical functions, and the reproducibility of essential research procedures.
-
-The final research outputs are intended to include:
-
-1. A professional statistical research manuscript available in HTML and PDF formats.
-2. Supporting analytical Quarto documents.
-3. Reusable data collection, preparation, and statistical analysis code.
-4. Documentation of data sources and variable definitions.
-5. Reproduction instructions and recorded computational dependencies.
-6. Practical player evaluation outputs and selected basketball case studies.
-
-Data redistribution will be subject to the terms of the underlying data providers. When raw datasets cannot be distributed directly, documented collection and regeneration procedures will be provided where feasible.
-
-# Exploratory and Confirmatory Research
-
-The study will distinguish between exploratory research, theoretical investigations, and confirmatory empirical evaluation.
-
-Exploratory research will be used to understand the shooting population, identify methodological considerations, and develop potential analytical approaches.
-
-Theoretical investigations and simulations will examine statistical properties under known assumptions.
-
-Confirmatory empirical evaluation will assess the predetermined research hypotheses using appropriately separated observations and the documented chronological validation framework.
-
-Changes to the methodology may be necessary as the available data is evaluated and the statistical methods are developed.
-
-However, substantive changes will be documented, including whether relevant results had already been examined at the time of the decision.
-
-Unexpected or unfavorable findings will be reported rather than excluded solely because they do not support the original research expectations.
+Substantive methodological decisions will be established before examining the corresponding confirmatory results. Subsequent changes will be documented, and findings will be reported regardless of whether they support the initial expectations.
 
 # Protocol Status and Amendments
 
-This document represents the initial research protocol established before substantive data collection and statistical analysis.
-
-The research objectives, study scope, statistical framework, and chronological validation principles are established at this stage.
-
-Certain implementation decisions remain provisional and will be finalized using data availability checks, theoretical considerations, or development-period analyses.
+This protocol establishes the initial research design before substantive data collection and statistical analysis. The research objectives, study population, statistical framework, and chronological validation principles are established, while implementation decisions requiring data verification or methodological investigation remain provisional.
 
 | Provisional decision | Planned resolution |
 |---|---|
@@ -1088,6 +587,13 @@ Certain implementation decisions remain provisional and will be finalized using 
 | Numerical clipping rule for log loss | Predictive evaluation design |
 | Player shooting benchmarks and classification thresholds | Statistical justification and development-period analysis |
 | Final sensitivity analysis specifications | Relevant methodological development phases |
+| Historical observational unit and eligibility for prior estimation | Bayesian model development |
+| Primary reliability split method | Development-period reliability analysis |
+| Next-season forecast input and outcome windows | Development-period forecast design |
+| Forecast aggregation across initial attempt thresholds | Predictive evaluation design |
+| Model-selection rule when evaluation metrics disagree | Expanding-window development validation |
+| Definition of multiple-testing hypothesis families | Statistical inference design |
+| Regression-to-the-mean performance groups and subsequent sample requirements | Development-period reliability analysis |
 
 All material changes will be recorded in the following amendment log.
 
@@ -1095,8 +601,6 @@ All material changes will be recorded in the following amendment log.
 |---|---|---|---|---|
 | | | | | |
 
-Routine implementation decisions that do not materially alter the research objectives or statistical interpretation may be documented within the corresponding analytical Quarto documents.
-
-The protocol will not be retrospectively rewritten to imply that exploratory findings or methodological changes were established before the research was conducted.
+Routine implementation decisions may be documented in the corresponding analytical notebooks. Material changes to the research design will be recorded in the amendment log, including whether relevant results had already been examined.
 
 # References {.unnumbered}
