@@ -1,5 +1,7 @@
 ---
 title: "Project and Environment Setup"
+subtitle: "Beyond the Percentage: A Statistical Analysis of Three-Point Shooting Reliability"
+author: "Alexander Abrego"
 format: html
 ---
 

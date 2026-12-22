@@ -1,0 +1,161 @@
+---
+title: "Data Collection and Source Validation"
+subtitle: "Beyond the Percentage: A Statistical Analysis of Three-Point Shooting Reliability"
+author: "Alexander Abrego"
+format: html
+---
+
+```{r}
+#| label: load-packages
+
+library(dplyr)
+source("R/config.R")
+```
+
+```{r}
+#| label: pilot-data-collection
+
+pilot_season <- 2024L
+player_box <- hoopR::load_nba_player_box(
+  seasons = pilot_season
+)
+```
+
+```{r}
+#| label: inspect-data
+
+dim(player_box)
+class(player_box)
+names(player_box)
+glimpse(player_box)
+head(player_box)
+```
+
+```{r}
+#| label: verify-required-columns
+
+required_columns <- c(
+  "season",
+  "season_type",
+  "game_id",
+  "game_date",
+  "athlete_id",
+  "athlete_display_name",
+  "team_id",
+  "minutes",
+  "three_point_field_goals_made",
+  "three_point_field_goals_attempted",
+  "free_throws_made",
+  "free_throws_attempted",
+  "did_not_play"
+)
+
+setdiff(required_columns, names(player_box))
+
+player_box |>
+  select(all_of(required_columns)) |> 
+  head(10)
+```
+
+```{r}
+#| label: verify-season-and-season-type
+
+unique(player_box$season)
+
+player_box |>
+  group_by(season_type) |>
+  summarise(
+    rows = n(),
+    games = n_distinct(game_id),
+    .groups = "drop"
+  )
+```
+
+```{r}
+#| label: team-coverage
+
+regular_candidate <- player_box |>
+  filter(season_type == 2)
+
+regular_candidate |>
+  group_by(team_id) |>
+  summarise(
+    games = n_distinct(game_id),
+    .groups = "drop"
+  ) |>
+  arrange(games)
+```
+
+```{r}
+#| label: investigate-additional-games
+
+regular_candidate |>
+  filter(
+    game_date %in% as.Date(c("2023-12-09", "2024-02-18"))
+  ) |>
+  distinct(
+    game_id,
+    game_date,
+    team_id,
+    team_display_name
+  ) |>
+  arrange(game_date, team_id)
+```
+
+```{r}
+#| label: duplicate-player-game-records
+
+player_box |>
+  count(
+    athlete_id,
+    game_id,
+    name = "records"
+  ) |>
+  filter(records > 1)
+
+```
+
+```{r}
+#| label: investigate-missing-values-and-dnp
+
+colSums(
+  is.na(player_box[required_columns])
+)
+
+player_box |> 
+  count(did_not_play)
+
+player_box |>
+  group_by(did_not_play) |>
+  summarise(
+    records = n(),
+    across(
+      c(
+        minutes,
+        three_point_field_goals_made,
+        three_point_field_goals_attempted,
+        free_throws_made,
+        free_throws_attempted
+      ),
+      ~ sum(is.na(.x))
+    ),
+    .groups = "drop"
+  )
+```
+
+```{r}
+#| label: validate-shooting-counts
+
+player_box |>
+  filter(
+    three_point_field_goals_made >
+      three_point_field_goals_attempted
+  )
+
+player_box |>
+  filter(
+    three_point_field_goals_made < 0 |
+      three_point_field_goals_attempted < 0
+  )
+```
+
