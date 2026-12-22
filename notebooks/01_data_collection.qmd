@@ -9,15 +9,18 @@ format: html
 #| label: load-packages
 
 library(dplyr)
+
 source("R/config.R")
+source("R/data_collection.R")
+source("R/data_validation.R")
 ```
 
 ```{r}
 #| label: pilot-data-collection
 
 pilot_season <- 2024L
-player_box <- hoopR::load_nba_player_box(
-  seasons = pilot_season
+player_box <- collect_nba_player_box(
+  season = pilot_season
 )
 ```
 
@@ -159,3 +162,13 @@ player_box |>
   )
 ```
 
+```{r}
+#| label: validate-pilot-data
+
+validation_result <- validate_nba_player_box(
+  player_box = player_box,
+  season = pilot_season
+)
+
+validation_result
+```
