@@ -10,3 +10,4 @@ TEST_SEASONS <- 2025:2026
 # Data directories
 RAW_DIR <- file.path("data", "raw", tolower(LEAGUE))
 PROCESSED_DIR <- file.path("data", "processed")
+METADATA_DIR <- file.path("data", "metadata")
