@@ -68,7 +68,7 @@ validate_nba_player_box <- function(player_box, season) {
   # Verify requested season
   if (anyNA(player_box$season) ||
       any(player_box$season != season)) {
-    stop("Unexpected of missing season values.")
+    stop("Unexpected or missing season values.")
   }
   
   # Verify identifiers and game information
@@ -114,5 +114,32 @@ validate_nba_player_box <- function(player_box, season) {
     attempts = played$free_throws_attempted
   )
   
+  invisible(TRUE)
+}
+
+
+# Check if data remains the same after saving to Parquet file
+check_round_trip <- function(original, restored) {
+  if (!identical(dim(original), dim(restored)) ||
+      !identical(names(original), names(restored))) {
+    stop("Dataset dimensions or column names changed.")
+  }
+  
+  original <- dplyr::arrange(original, game_id, athlete_id)
+  restored <- dplyr::arrange(restored, game_id, athlete_id)
+  
+  for (column in names(original)) {
+    comparison <- all.equal(
+      original[[column]],
+      restored[[column]],
+      tolerance = 0,
+      check.attributes = FALSE,
+      check.tzone = FALSE
+    )
+    
+    if (!isTRUE(comparison)) {
+      stop("Parquet values changed in ", column)
+    }
+  }
   invisible(TRUE)
 }

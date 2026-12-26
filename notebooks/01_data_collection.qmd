@@ -172,3 +172,77 @@ validation_result <- validate_nba_player_box(
 
 validation_result
 ```
+```{r}
+# Official totals of regular season games by season ending year (Basketball Reference)
+# https://www.basketball-reference.com/leagues/NBA_stats_totals.html
+expected_games <- c(
+  "2020" = 1059L,
+  "2021" = 1080L,
+  "2022" = 1230L,
+  "2023" = 1230L,
+  "2024" = 1230L,
+  "2025" = 1230L,
+  "2026" = 1230L
+)
+
+# NBA Cup Final dates. Confirm matchups before exclusion.
+cup_dates <- as.Date(c("2023-12-09", "2024-12-17", "2025-12-16"))
+
+coverage_rows <- list()
+team_rows <- list()
+game_issues <- list()
+review_rows <- list()
+
+box <- read_parquet(path)
+  validate_nba_player_box(box, year)
+  if (nrow(box) != record$row_count || ncol(box) != record$column_count ||
+      length(unique(box$game_id)) != record$game_count) {
+    stop("File counts and metadata disagree for ", year)
+  }
+  
+  candidates <- box |>
+    dplyr::filter(season_type == 2) |>
+    dplyr::distinct(season, game_id, game_date, team_id)
+  
+  by_game <- candidates |>
+    dplyr::group_by(season, game_id) |>
+    dplyr::summarise(
+      teams = dplyr::n_distinct(team_id),
+      dates = dplyr::n_distinct(game_date),
+      .groups = "drop"
+    )
+  
+  game_issues[[key]] <- dplyr::filter(by_game, teams != 2L | dates != 1L)
+  team_rows[[key]] <- candidates |>
+    dplyr::distinct(season, team_id, game_id) |>
+    dplyr::count(season, team_id, name = "games")
+  
+  # Rare team ids are meant to identify All-Star teams. Review before exclusion.
+  rare_ids <- team_rows[[key]]$team_id[team_rows[[key]]$games < 5L]
+  review_ids <- candidates |>
+    dplyr::filter(team_id %in% rare_ids | as.Date(game_date) %in% cup_dates) |>
+    dplyr::pull(game_id)
+  review_rows[[key]] <- box |>
+    dplyr::filter(game_id %in% review_ids) |>
+    dplyr::select(season, game_date, game_id, team_id,
+                  dplyr::any_of("team_display_name")) |>
+    dplyr::distinct()
+  
+  coverage_rows[[key]] <- data.frame(
+    season = year,
+    raw_games = record$game_count,
+    type_2_games = nrow(by_game),
+    expected_games = expected[[key]],
+    difference = nrow(by_game) - expected[[key]],
+    team_ids = nrow(team_rows[[key]]),
+    flagged_games = nrow(game_issues[[key]])
+  )
+}
+
+# Tables to be shown in R console for inspection.
+coverage <- dplyr::arrange(dplyr::bind_rows(coverage_rows), season)
+team_coverage <- dplyr::bind_rows(team_rows)
+flagged_games <- dplyr::bind_rows(game_issues)
+games_to_review <- dplyr::bind_rows(review_rows) |>
+  dplyr::arrange(season, game_date, game_id)
+```
